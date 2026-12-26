@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime Invest | Conhecimento para investir melhor</title>
+<meta name="description" content="Prime Invest: plataforma de educação financeira sobre economia, mercado e investimentos. Conteúdo educacional.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   1. VARIÁVEIS (paleta oficial) - edite as cores aqui
+   ========================================================== */
+:root{
+  --marinho:#081F3D; --azul:#102F55; --verde:#33C27F; --verde2:#159957;
+  --fundo:#F4F7F9; --branco:#FFFFFF; --cinza:#687789; --texto:#0d2340;
+  --raio:16px; --sombra:0 6px 24px rgba(8,31,61,.08); --max:1180px;
+  --titulo:'Manrope',system-ui,sans-serif; --corpo:'Inter',system-ui,sans-serif;
+}
+/* ==========================================================
+   2. BASE
+   ========================================================== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--corpo);background:var(--fundo);color:var(--texto);line-height:1.65;font-size:17px;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+h1,h2,h3{font-family:var(--titulo);line-height:1.18;color:var(--marinho)}
+.container{width:min(100% - 40px,var(--max));margin-inline:auto}
+section{padding:92px 0}
+h2{font-size:clamp(1.9rem,3.6vw,2.7rem)}
+.eyebrow{display:block;color:var(--verde2);font-weight:600;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
+.section-head{max-width:680px;margin-bottom:44px}
+.section-head p{color:var(--cinza);margin-top:12px}
+.nota{font-size:.82rem;color:var(--cinza);margin-top:16px}
+.tag-demo{display:inline-block;background:#e6f6ee;color:var(--verde2);font-size:.72rem;font-weight:600;padding:3px 10px;border-radius:999px;letter-spacing:.04em}
+/* ==========================================================
+   3. BOTÕES
+   ========================================================== */
+.btn{display:inline-block;padding:13px 26px;border-radius:12px;font-weight:600;font-family:inherit;font-size:.98rem;border:2px solid var(--verde);background:var(--verde);color:var(--marinho);cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(51,194,127,.35)}
+.btn-outline{background:transparent;color:var(--branco);border-color:rgba(255,255,255,.4)}
+.btn-outline:hover{background:rgba(255,255,255,.1);box-shadow:none}
+.btn-link{color:var(--verde2);font-weight:600;font-size:.95rem;background:none;border:0;cursor:pointer;font-family:inherit;padding:0}
+.btn-link:hover{text-decoration:underline}
+.btn-sm{padding:10px 20px;font-size:.9rem}
+/* ==========================================================
+   4. IMAGENS SUBSTITUÍVEIS (placeholder se o arquivo faltar)
+   ========================================================== */
+.img-slot{position:relative;overflow:hidden;background:linear-gradient(135deg,#dfe8ef,#cfdbe5)}
+.img-slot::before{content:attr(data-label);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-size:.78rem;color:var(--cinza)}
+.img-slot img{position:relative;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.img-slot img.sem-imagem{display:none}
+/* ==========================================================
+   5. CABEÇALHO
+   ========================================================== */
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(8,31,61,.94);backdrop-filter:blur(10px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:var(--titulo);font-weight:800;font-size:1.45rem;color:var(--branco);display:flex;align-items:center;gap:8px}
+.logo b{color:var(--verde)}
+.logo-mark{width:28px;height:28px}
+.menu{display:flex;align-items:center;gap:30px}
+.menu a:not(.btn){color:#cfd9e6;font-size:.95rem;transition:color .2s}
+.menu a:not(.btn):hover{color:var(--verde)}
+.menu-toggle{display:none;background:none;border:0;color:var(--branco);font-size:1.8rem;cursor:pointer}
+/* ==========================================================
+   6. HERO
+   ========================================================== */
+.hero{background:linear-gradient(160deg,var(--marinho) 0%,var(--azul) 100%);padding:150px 0 100px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:480px;height:480px;border-radius:50%;border:1px solid rgba(255,255,255,.06);box-shadow:0 0 0 70px rgba(255,255,255,.02)}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center;position:relative;z-index:1}
+.hero h1{color:var(--branco);font-size:clamp(2.2rem,4.8vw,3.6rem);margin-bottom:18px}
+.hero p{color:#b9c8da;max-width:500px;margin-bottom:30px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero-slogan{margin-top:30px;color:var(--verde);font-weight:600;font-size:.95rem}
+.hero-visual{position:relative, margin-bottom: 60px}
+.hero-img{aspect-ratio:2/1;border-radius:var(--raio);opacity:.9;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.hero-chart{position:relative;margin-bottom:90px;left:-26px;bottom:-80px;width:68%;background:var(--branco);border-radius:var(--raio);padding:16px 18px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.hero-chart h4{font-size:.82rem;color:var(--cinza);font-weight:500;display:flex;justify-content:space-between;align-items:center}
+.hero-chart strong{display:block;font-family:var(--titulo);font-size:1.4rem;color:var(--marinho)}
+.hero-chart strong small{color:var(--verde2);font-size:.85rem;margin-left:6px}
+.hero-badge{position:absolute;right:-10px;top:-18px;background:var(--branco);border-radius:14px;padding:12px 16px;box-shadow:0 14px 34px rgba(0,0,0,.3);font-size:.8rem;color:var(--cinza)}
+.hero-badge strong{display:block;color:var(--verde2);font-family:var(--titulo);font-size:1.2rem}
+/* ==========================================================
+   7. INDICADORES DE MERCADO
+   ========================================================== */
+.ind-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ind{background:var(--branco);border-radius:var(--raio);padding:22px;box-shadow:var(--sombra);transition:transform .3s}
+.ind:hover{transform:translateY(-4px)}
+.ind-top{display:flex;justify-content:space-between;color:var(--cinza);font-size:.92rem;font-weight:500}
+.ind-valor{font-family:var(--titulo);font-weight:800;font-size:1.9rem;color:var(--marinho);margin:6px 0 2px}
+.var{font-size:.9rem;font-weight:600}
+.var.up{color:var(--verde2)} .var.down{color:#c0392b}
+.ind svg{width:100%;height:46px;margin-top:10px}
+/* ==========================================================
+   8. INVESTIMENTOS
+   ========================================================== */
+.invest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.inv-card{background:var(--branco);border-radius:var(--raio);overflow:hidden;box-shadow:var(--sombra);display:flex;flex-direction:column;transition:transform .3s}
+.inv-card:hover{transform:translateY(-5px)}
+.inv-card:hover img{transform:scale(1.05)}
+.inv-card .img-slot{aspect-ratio:16/9}
+.inv-body{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.inv-icone{width:40px;height:40px;border-radius:10px;background:#e6f6ee;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-top:-42px;position:relative;border:3px solid var(--branco)}
+.inv-body h3{font-size:1.25rem}
+.inv-body p{font-size:.94rem;color:var(--cinza);flex:1}
+.detalhe{margin-top:28px;background:var(--marinho);color:#cfd9e6;border-radius:var(--raio);padding:32px;display:none}
+.detalhe.aberto{display:block;animation:entra .4s}
+.detalhe h3{color:var(--branco);margin-bottom:6px}
+.detalhe ul{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+.detalhe li{background:rgba(255,255,255,.06);border-radius:12px;padding:14px 16px;font-size:.95rem}
+.detalhe li strong{display:block;color:var(--verde);margin-bottom:2px}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* ==========================================================
+   9. COMPARADOR
+   ========================================================== */
+.comparador{background:var(--branco)}
+.tabela-wrap{overflow-x:auto;border-radius:var(--raio);border:1px solid #e1e8ee}
+table{width:100%;border-collapse:collapse;min-width:720px;font-size:.95rem}
+th{background:var(--marinho);color:var(--branco);text-align:left;padding:16px 18px;font-family:var(--titulo);font-size:.88rem}
+td{padding:16px 18px;border-top:1px solid #e9eef2;vertical-align:top}
+tr:nth-child(even) td{background:var(--fundo)}
+td:first-child{font-weight:600;color:var(--marinho)}
+.risco{display:inline-block;padding:3px 12px;border-radius:999px;font-size:.8rem;font-weight:600}
+.r-baixo{background:#e6f6ee;color:var(--verde2)} .r-medio{background:#fff3d9;color:#9a6a00} .r-alto{background:#fde8e5;color:#b13a2c}
+/* ==========================================================
+   10. EDUCAÇÃO FINANCEIRA (artigos)
+   ========================================================== */
+.filtros{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.chip{padding:9px 18px;border-radius:999px;border:1px solid #cdd8e1;background:var(--branco);color:var(--texto);cursor:pointer;font-family:inherit;font-size:.9rem;transition:all .2s}
+.chip:hover{border-color:var(--verde)}
+.chip.ativo{background:var(--marinho);color:var(--branco);border-color:var(--marinho)}
+.art-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+.artigo{background:var(--branco);border-radius:var(--raio);overflow:hidden;box-shadow:var(--sombra);display:flex;flex-direction:column;transition:transform .3s}
+.artigo:hover{transform:translateY(-5px)}
+.artigo:hover img{transform:scale(1.05)}
+.artigo .img-slot{aspect-ratio:16/10}
+.artigo-body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{display:flex;justify-content:space-between;font-size:.78rem;color:var(--cinza)}
+.meta .cat{color:var(--verde2);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.artigo h3{font-size:1.1rem}
+.artigo p{font-size:.92rem;color:var(--cinza);flex:1}
+.artigo.oculto{display:none}
+/* ==========================================================
+   11. MERCADO FINANCEIRO
+   ========================================================== */
+.mercado{background:var(--marinho);color:#cfd9e6}
+.mercado h2,.mercado h3{color:var(--branco)}
+.mercado .section-head p{color:#9fb1c7}
+.mercado .chip{background:transparent;color:#cfd9e6;border-color:rgba(255,255,255,.2)}
+.mercado .chip.ativo{background:var(--verde);color:var(--marinho);border-color:var(--verde)}
+.mercado-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:24px}
+.painel{background:var(--azul);border-radius:var(--raio);padding:28px}
+.painel h3{font-size:1.4rem;margin:8px 0}
+.painel p{font-size:.96rem;color:#b9c8da}
+.painel .tag-demo{background:rgba(51,194,127,.15);color:var(--verde)}
+.grafico{background:var(--azul);border-radius:var(--raio);padding:24px}
+.grafico h4{color:var(--branco);font-family:var(--titulo);font-size:1rem}
+.grafico small{color:#9fb1c7;font-size:.78rem}
+.grafico svg{width:100%;margin-top:14px}
+.grafico+.grafico{margin-top:20px}
+/* ==========================================================
+   12. SOBRE
+   ========================================================== */
+   /* ---------- Cotações dentro do painel de Mercado (fictícias) ---------- */
+.mk-nota{font-size:.82rem;color:#8fa3bb;letter-spacing:.06em;margin:4px 0 12px}
+.mk-tabela{width:100%;border-collapse:collapse;font-size:.95rem;min-width:0}
+.mk-tabela th{background:none;color:#8fa3bb;font-size:.72rem;letter-spacing:.1em;text-align:left;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.14)}
+.mk-tabela td{padding:9px 10px;border-top:1px solid rgba(255,255,255,.07);background:none !important;color:#e6eef8}
+.mk-tabela td:first-child{font-family:var(--titulo);font-weight:700;color:var(--branco);letter-spacing:.04em}
+.mk-tabela th:nth-child(n+2),.mk-tabela td:nth-child(n+2){text-align:right}
+.mk-tabela .positivo{color:#33C27F !important;font-weight:600}   /* verde = alta */
+.mk-tabela .negativo{color:#ff6b5e !important;font-weight:600}   /* vermelho = queda */
+.mk-resumo{display:flex;gap:24px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14);font-size:.88rem;color:#b9c8da}
+.mk-resumo .positivo{color:#33C27F;font-weight:600} .mk-resumo .negativo{color:#ff6b5e;font-weight:600}
+.mk-aviso{font-size:.76rem;color:#8fa3bb;margin-top:10px}
+.sobre-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.sobre-img{aspect-ratio:4/3.4;border-radius:var(--raio);box-shadow:var(--sombra)}
+.sobre p{color:var(--cinza);margin-top:14px}
+.principios{display:grid;gap:14px;margin-top:26px}
+.principio{display:flex;gap:14px;background:var(--branco);padding:16px 18px;border-radius:14px;box-shadow:var(--sombra)}
+.principio span{font-size:1.4rem}
+.principio strong{color:var(--marinho);font-family:var(--titulo);display:block}
+.principio small{color:var(--cinza);font-size:.9rem}
+/* ==========================================================
+   13. CONTATO
+   ========================================================== */
+.contato{background:var(--branco)}
+.contato-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px}
+.contato-info p{color:var(--cinza);margin:12px 0 24px}
+.contato-info li{margin-bottom:12px;font-size:.95rem}
+.contato-info li strong{display:block;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--verde2)}
+form{background:var(--fundo);padding:30px;border-radius:var(--raio);display:grid;gap:16px}
+.campo label{display:block;font-size:.88rem;font-weight:600;margin-bottom:6px;color:var(--marinho)}
+.campo input,.campo textarea{width:100%;padding:13px 15px;border:1px solid #cdd8e1;border-radius:10px;font-family:inherit;font-size:1rem;background:var(--branco);color:var(--texto)}
+.campo input:focus,.campo textarea:focus{outline:2px solid var(--verde);border-color:var(--verde)}
+.campo textarea{min-height:130px;resize:vertical}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#retorno{font-size:.92rem;color:var(--verde2);font-weight:600;min-height:1.2em}
+/* ==========================================================
+   14. RODAPÉ
+   ========================================================== */
+footer{background:var(--marinho);color:#9fb1c7;padding:64px 0 28px;font-size:.93rem}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px;margin-bottom:36px}
+footer h4{color:var(--branco);font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;font-family:var(--titulo)}
+footer li{margin-bottom:7px}
+footer a:hover{color:var(--verde)}
+.lema{color:var(--verde);font-weight:600;margin-top:14px}
+.aviso{border-top:1px solid rgba(255,255,255,.12);padding-top:22px;font-size:.82rem;line-height:1.6}
+.copy{margin-top:16px;font-size:.82rem;opacity:.7}
+/* ==========================================================
+   15. ANIMAÇÕES
+   ========================================================== */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.reveal.visivel{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+/* ==========================================================
+   16. RESPONSIVO
+   ========================================================== */
+@media (max-width:980px){
+  .hero-grid,.sobre-grid,.contato-grid,.mercado-grid{grid-template-columns:1fr}
+  .hero-visual{margin-bottom:30px}
+  .ind-grid,.invest-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  section{padding:66px 0}
+  .menu-toggle{display:block}
+  .menu{position:absolute;top:72px;left:0;right:0;background:var(--marinho);flex-direction:column;align-items:flex-start;padding:22px 20px;gap:18px;display:none}
+  .menu.aberto{display:flex}
+  .ind-grid,.invest-grid,.detalhe ul,.duas,.foot-grid{grid-template-columns:1fr}
+  .hero{padding:120px 0 70px}
+  .hero-visual{margin-bottom:30px}
+  .hero-chart{position:relative;left:auto;bottom:auto;width:92%;margin:-50px 0 0 8px}
+  .hero-badge{display: none}
+}
+</style>
+</head>
+<body>
+
+
+
+<!-- ==================== CABEÇALHO ==================== -->
+<header>
+  <div class="container nav">
+    <a href="#inicio" class="logo">
+      <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#33C27F"/><path d="M7 22l6-7 5 4 7-9" fill="none" stroke="#081F3D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Prime<b>Invest</b>
+    </a>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">&#9776;</button>
+    <nav class="menu">
+      <a href="#inicio">Início</a>
+      <a href="#investimentos">Investimentos</a>
+      <a href="#mercado">Mercado</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+      <a href="#educacao" class="btn btn-sm">Explorar conteúdos</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ==================== HERO ==================== -->
+<section class="hero" id="inicio">
+  <div class="container hero-grid">
+    <div class="reveal">
+      <h1>Seu conhecimento é o seu melhor investimento.</h1>
+      <p>Entenda o mercado financeiro, descubra oportunidades e desenvolva uma visão mais estratégica sobre seu patrimônio.</p>
+      <div class="hero-actions">
+        <a href="#investimentos" class="btn">Explorar investimentos</a>
+        <a href="#mercado" class="btn btn-outline">Aprender sobre o mercado</a>
+      </div>
+      <p class="hero-slogan">Conhecimento para investir melhor.</p>
+    </div>
+    <div class="hero-visual reveal">
+      <!-- IMAGEM PRINCIPAL: primeinvest-hero.jpg -->
+      <div class="img-slot hero-img" data-label="Imagem principal (primeinvest-hero.jpg)"><img src="prime_invest_logo.png" alt="Análise de dados financeiros"></div>
+      <div class="hero-badge">Exemplo ilustrativo<strong>+12,4%</strong>no período</div>
+      <div class="hero-chart">
+        <h4>Evolução patrimonial <span class="tag-demo">demonstrativo</span></h4>
+        <strong>R$ 100.000<small>▲ simulação</small></strong>
+        <svg viewBox="0 0 200 60" aria-label="Gráfico de crescimento demonstrativo"><defs><linearGradient id="gh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#33C27F" stop-opacity=".35"/><stop offset="1" stop-color="#33C27F" stop-opacity="0"/></linearGradient></defs><path d="M0 50 L25 44 L50 46 L75 32 L100 36 L125 22 L150 26 L175 12 L200 6 L200 60 L0 60Z" fill="url(#gh)"/><path d="M0 50 L25 44 L50 46 L75 32 L100 36 L125 22 L150 26 L175 12 L200 6" fill="none" stroke="#159957" stroke-width="2.5" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VISÃO GERAL DO MERCADO ====================
+     Valores FICTÍCIOS. Para dados reais, integre uma API de cotações.
+     ================================================================ -->
+<section id="indicadores">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Visão geral do mercado</span>
+      <h2>Indicadores em destaque</h2>
+      <p>Valores de exemplo, sem relação com cotações atuais. <span class="tag-demo">demonstrativo</span></p>
+    </div>
+    <div class="ind-grid" id="indicadores-grid"></div>
+    <p class="nota">Os valores acima são fictícios e servem apenas para ilustrar o layout. Consulte fontes oficiais para dados atualizados.</p>
+  </div>
+</section>
+
+<!-- ==================== INVESTIMENTOS ==================== -->
+<section id="investimentos" style="padding-top:20px">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Investimentos</span>
+      <h2>Conheça as modalidades</h2>
+      <p>Conteúdo educativo para entender como cada tipo de investimento funciona.</p>
+    </div>
+    <div class="invest-grid">
+      <!-- Cada card: troque a imagem em <img src>. O botão abre a explicação logo abaixo (dados no objeto TOPICOS no script). -->
+      <article class="inv-card reveal">
+        <div class="img-slot" data-label="renda-fixa.jpg"><img src="renda-fixa.jpg" alt="Renda fixa"></div>
+        <div class="inv-body"><div class="inv-icone">🏦</div><h3>Renda fixa</h3><p>Títulos com regras de remuneração definidas, como CDB, Tesouro Direto, LCI/LCA e debêntures.</p><button class="btn-link" data-topico="rendafixa">Saiba mais →</button></div>
+      </article>
+      <article class="inv-card reveal">
+        <div class="img-slot" data-label="acoes.jpg"><img src="acoes.jpeg" alt="Ações"></div>
+        <div class="inv-body"><div class="inv-icone">📈</div><h3>Ações</h3><p>Pequenas partes de empresas negociadas em bolsa, com potencial de valorização e dividendos.</p><button class="btn-link" data-topico="acoes">Saiba mais →</button></div>
+      </article>
+      <article class="inv-card reveal">
+        <div class="img-slot" data-label="fundos-imobiliarios.jpg"><img src="fundos-imobiliarios.jpeg" alt="Fundos imobiliários"></div>
+        <div class="inv-body"><div class="inv-icone">🏢</div><h3>Fundos imobiliários</h3><p>Fundos que investem em imóveis ou títulos do setor e distribuem rendimentos periódicos.</p><button class="btn-link" data-topico="fiis">Saiba mais →</button></div>
+      </article>
+      <article class="inv-card reveal">
+        <div class="img-slot" data-label="etfs.jpg"><img src="etfs.jpeg" alt="ETFs"></div>
+        <div class="inv-body"><div class="inv-icone">🧩</div><h3>ETFs</h3><p>Fundos de índice negociados em bolsa que replicam uma cesta de ativos de forma diversificada.</p><button class="btn-link" data-topico="etfs">Saiba mais →</button></div>
+      </article>
+      <article class="inv-card reveal">
+        <div class="img-slot" data-label="criptomoedas.jpg"><img src="criptomoedas.jpg" alt="Criptomoedas"></div>
+        <div class="inv-body"><div class="inv-icone">🪙</div><h3>Criptomoedas</h3><p>Ativos digitais baseados em blockchain, conhecidos por alta volatilidade e riscos específicos.</p><button class="btn-link" data-topico="cripto">Saiba mais →</button></div>
+      </article>
+      <article class="inv-card reveal">
+        <div class="img-slot" data-label="investimentos-exterior.jpg"><img src="investimentos-exterior.jpg" alt="Investimentos no exterior"></div>
+        <div class="inv-body"><div class="inv-icone">🌍</div><h3>Investimentos no exterior</h3><p>Acesso a ativos internacionais para diversificar geograficamente, com exposição cambial.</p><button class="btn-link" data-topico="exterior">Saiba mais →</button></div>
+      </article>
+    </div>
+    <!-- Área explicativa preenchida pelo script -->
+    <div class="detalhe" id="detalhe" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ==================== COMPARADOR ==================== -->
+<section class="comparador" id="comparador">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Comparador</span>
+      <h2>Comparando características gerais</h2>
+      <p>Classificações qualitativas e genéricas: o risco efetivo depende de cada ativo, emissor e situação individual.</p>
+    </div>
+    <div class="tabela-wrap reveal" tabindex="0">
+      <table>
+        <thead><tr><th>Modalidade</th><th>Características</th><th>Nível de risco</th><th>Liquidez</th><th>Horizonte</th></tr></thead>
+        <tbody>
+          <tr><td>Renda fixa</td><td>Regras de remuneração conhecidas na contratação; inclui títulos públicos e privados.</td><td><span class="risco r-baixo">Baixo a médio</span></td><td>Varia: de diária a no vencimento</td><td>Curto a longo prazo</td></tr>
+          <tr><td>Ações</td><td>Participação em empresas; ganhos por valorização e dividendos.</td><td><span class="risco r-alto">Alto</span></td><td>Alta, em dias de pregão</td><td>Longo prazo</td></tr>
+          <tr><td>Fundos imobiliários</td><td>Cotas de fundos de imóveis ou papéis; rendimentos periódicos.</td><td><span class="risco r-medio">Médio a alto</span></td><td>Média a alta, em bolsa</td><td>Médio a longo prazo</td></tr>
+          <tr><td>ETFs</td><td>Replicam índices; diversificação em um único ativo.</td><td><span class="risco r-medio">Médio a alto</span></td><td>Alta, em bolsa</td><td>Médio a longo prazo</td></tr>
+          <tr><td>Criptomoedas</td><td>Ativos digitais com alta volatilidade e regulação em evolução.</td><td><span class="risco r-alto">Muito alto</span></td><td>Alta, mas com grandes oscilações</td><td>Depende do perfil</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="nota">Conteúdo educacional. Não constitui recomendação de investimento.</p>
+  </div>
+</section>
+
+<!-- ==================== EDUCAÇÃO FINANCEIRA ==================== -->
+<section id="educacao">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Educação financeira</span>
+      <h2>Aprenda no seu ritmo</h2>
+      <p>Artigos demonstrativos organizados por tema.</p>
+    </div>
+    <div class="filtros" id="filtros-artigos">
+      <button class="chip ativo" data-c="todas">Todas</button>
+      <button class="chip" data-c="Fundamentos da economia">Fundamentos da economia</button>
+      <button class="chip" data-c="Educação financeira">Educação financeira</button>
+      <button class="chip" data-c="Análise fundamentalista">Análise fundamentalista</button>
+      <button class="chip" data-c="Análise técnica">Análise técnica</button>
+      <button class="chip" data-c="Gestão de risco">Gestão de risco</button>
+      <button class="chip" data-c="Diversificação">Diversificação</button>
+      <button class="chip" data-c="Planejamento financeiro">Planejamento financeiro</button>
+      <button class="chip" data-c="Psicologia do investidor">Psicologia do investidor</button>
+    </div>
+    <div class="art-grid" id="art-grid">
+<!-- Para trocar uma capa: substitua o arquivo em  ou altere o src. Link do artigo: href do "Ler artigo". -->
+      <article class="artigo reveal" data-c="Fundamentos da economia">
+        <!-- CAPA DO ARTIGO: artigo-01.jpg -->
+        <div class="img-slot" data-label="artigo-01.jpg"><img src="artigo-01.png" alt="O que é inflação e por que ela importa" loading="lazy"></div>
+        <div class="artigo-body"><div class="meta"><span class="cat">Fundamentos da economia</span><span>5 min de leitura</span></div>
+          <h3>O que é inflação e por que ela importa</h3><p>Entenda como a alta de preços afeta o poder de compra e as decisões.</p><a class="btn-link" href="#educacao">Ler artigo →</a></div>
+      </article>
+      <article class="artigo reveal" data-c="Educação financeira">
+        <!-- CAPA DO ARTIGO: artigo-02.jpg -->
+        <div class="img-slot" data-label="artigo-02.jpg"><img src="artigo-02.png" alt="Como montar um orçamento que funciona" loading="lazy"></div>
+        <div class="artigo-body"><div class="meta"><span class="cat">Educação financeira</span><span>6 min de leitura</span></div>
+          <h3>Como montar um orçamento que funciona</h3><p>Passo a passo para organizar receitas, despesas e metas.</p><a class="btn-link" href="#educacao">Ler artigo →</a></div>
+      </article>
+      <article class="artigo reveal" data-c="Análise fundamentalista">
+        <!-- CAPA DO ARTIGO: artigo-03.jpg -->
+        <div class="img-slot" data-label="artigo-03.jpg"><img src="artigo-03.png" alt="Lendo o balanço de uma empresa" loading="lazy"></div>
+        <div class="artigo-body"><div class="meta"><span class="cat">Análise fundamentalista</span><span>8 min de leitura</span></div>
+          <h3>Lendo o balanço de uma empresa</h3><p>Conceitos básicos para avaliar a saúde financeira de um negócio.</p><a class="btn-link" href="#educacao">Ler artigo →</a></div>
+      </article>
+      <article class="artigo reveal" data-c="Análise técnica">
+        <!-- CAPA DO ARTIGO: artigo-04.jpg -->
+        <div class="img-slot" data-label="artigo-04.jpg"><img src="artigo-04.png" alt="Introdução a gráficos e tendências" loading="lazy"></div>
+        <div class="artigo-body"><div class="meta"><span class="cat">Análise técnica</span><span>7 min de leitura</span></div>
+          <h3>Introdução a gráficos e tendências</h3><p>Como a análise técnica estuda o comportamento dos preços.</p><a class="btn-link" href="#educacao">Ler artigo →</a></div>
+      </article>
+      <article class="artigo reveal" data-c="Gestão de risco">
+        <!-- CAPA DO ARTIGO: artigo-05.jpg -->
+        <div class="img-slot" data-label="artigo-05.jpg"><img src="artigo-05.png" alt="Risco e retorno: a relação central" loading="lazy"></div>
+        <div class="artigo-body"><div class="meta"><span class="cat">Gestão de risco</span><span>5 min de leitura</span></div>
+          <h3>Risco e retorno: a relação central</h3><p>Por que maior potencial de ganho costuma vir com maior risco.</p><a class="btn-link" href="#educacao">Ler artigo →</a></div>
+      </article>
+      <article class="artigo reveal" data-c="Diversificação">
+        <!-- CAPA DO ARTIGO: artigo-06.jpg -->
+        <div class="img-slot" data-label="artigo-06.jpg"><img src="artigo-06.png" alt="Não coloque tudo no mesmo lugar" loading="lazy"></div>
+        <div class="artigo-body"><div class="meta"><span class="cat">Diversificação</span><span>6 min de leitura</span></div>
+          <h3>Não coloque tudo no mesmo lugar</h3><p>A lógica de distribuir investimentos entre diferentes classes.</p><a class="btn-link" href="#educacao">Ler artigo →</a></div>
+      </article>
+      <article class="artigo reveal" data-c="Planejamento financeiro">
+        <!-- CAPA DO ARTIGO: artigo-07.jpg -->
+        <div class="img-slot" data-label="artigo-07.jpg"><img src="artigo-07.png" alt="Reserva de emergência: por onde começar" loading="lazy"></div>
+        <div class="artigo-body"><div class="meta"><span class="cat">Planejamento financeiro</span><span>5 min de leitura</span></div>
+          <h3>Reserva de emergência: por onde começar</h3><p>Por que ter uma reserva e como pensar em seu tamanho.</p><a class="btn-link" href="#educacao">Ler artigo →</a></div>
+      </article>
+      <article class="artigo reveal" data-c="Psicologia do investidor">
+        <!-- CAPA DO ARTIGO: artigo-08.jpg -->
+        <div class="img-slot" data-label="artigo-08.jpg"><img src="artigo-08.png" alt="Vieses que atrapalham suas decisões" loading="lazy"></div>
+        <div class="artigo-body"><div class="meta"><span class="cat">Psicologia do investidor</span><span>7 min de leitura</span></div>
+          <h3>Vieses que atrapalham suas decisões</h3><p>Como emoções como medo e euforia influenciam escolhas.</p><a class="btn-link" href="#educacao">Ler artigo →</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== MERCADO FINANCEIRO ==================== -->
+<section class="mercado" id="mercado">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" style="color:var(--verde)">Mercado financeiro</span>
+      <h2>Entenda como o mercado se move</h2>
+      <p>Conteúdo editorial demonstrativo. Não representa notícias nem dados atuais.</p>
+    </div>
+    <div class="filtros" id="filtros-mercado"></div>
+    <div class="mercado-grid">
+      <div class="painel reveal" id="painel-mercado" aria-live="polite"></div>
+      <div>
+        <div class="grafico reveal">
+          <h4>Exemplo: índice hipotético</h4><small>Dados fictícios · 12 meses</small>
+          <svg viewBox="0 0 300 110"><g stroke="rgba(255,255,255,.1)"><line x1="0" y1="20" x2="300" y2="20"/><line x1="0" y1="55" x2="300" y2="55"/><line x1="0" y1="90" x2="300" y2="90"/></g><polyline fill="none" stroke="#33C27F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="0,85 27,76 54,80 82,62 109,66 136,50 164,56 191,38 218,44 245,28 272,32 300,16"/><text x="0" y="106" fill="#9fb1c7" font-size="9">Jan</text><text x="145" y="106" fill="#9fb1c7" font-size="9">Jul</text><text x="276" y="106" fill="#9fb1c7" font-size="9">Dez</text></svg>
+        </div>
+        <div class="grafico reveal">
+          <h4>Exemplo: inflação mensal hipotética (%)</h4><small>Dados fictícios · 6 meses</small>
+          <svg viewBox="0 0 300 100"><g fill="#159957"><rect x="15" y="40" width="30" height="45" rx="4"/><rect x="65" y="30" width="30" height="55" rx="4"/><rect x="115" y="48" width="30" height="37" rx="4"/><rect x="165" y="25" width="30" height="60" rx="4"/><rect x="215" y="52" width="30" height="33" rx="4"/><rect x="265" y="44" width="30" height="41" rx="4" fill="#33C27F"/></g><g fill="#9fb1c7" font-size="9" text-anchor="middle"><text x="30" y="97">M1</text><text x="80" y="97">M2</text><text x="130" y="97">M3</text><text x="180" y="97">M4</text><text x="230" y="97">M5</text><text x="280" y="97">M6</text></g></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SOBRE ==================== -->
+<section class="sobre" id="sobre">
+  <div class="container sobre-grid">
+    <!-- IMAGEM INSTITUCIONAL: sobre-primeinvest.jpg -->
+    <div class="img-slot sobre-img reveal" data-label="sobre-primeinvest.jpg"><img src="sobre.png" alt="Equipe e propósito da Prime Invest"></div>
+    <div class="reveal">
+      <span class="eyebrow">Sobre a Prime Invest</span>
+      <h2>Conhecimento financeiro acessível e estratégico</h2>
+      <p>A Prime Invest nasceu com o propósito de tornar o conhecimento financeiro mais acessível, compreensível e estratégico.</p>
+      <p>Acreditamos que compreender a economia e os investimentos é uma ferramenta fundamental para tomar decisões mais conscientes e construir uma relação mais saudável com o próprio patrimônio.</p>
+      <p>Nosso objetivo é compartilhar conhecimento, apresentar conceitos e ajudar pessoas a desenvolverem uma visão mais ampla sobre o mercado financeiro.</p>
+      <div class="principios">
+        <div class="principio"><span>💡</span><div><strong>Informação</strong><small>Conhecimento claro e acessível.</small></div></div>
+        <div class="principio"><span>🧭</span><div><strong>Estratégia</strong><small>Compreensão dos cenários e das possibilidades.</small></div></div>
+        <div class="principio"><span>🛡️</span><div><strong>Patrimônio</strong><small>Educação para decisões financeiras mais conscientes.</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONTATO ==================== -->
+<section class="contato" id="contato">
+  <div class="container contato-grid">
+    <div class="contato-info reveal">
+      <span class="eyebrow">Contato</span>
+      <h2>Fale com a gente</h2>
+      <p>Dúvidas, sugestões de conteúdo ou parcerias. Os dados abaixo são demonstrativos.</p>
+      <ul>
+        <li><strong>E-mail institucional</strong><span id="cfg-email"></span></li>
+        <li><strong>Redes sociais</strong><a data-rede="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a> · <a data-rede="instagram" href="#" target="_blank" rel="noopener">Instagram</a> · <a data-rede="youtube" href="#" target="_blank" rel="noopener">YouTube</a></li>
+      </ul>
+    </div>
+    <form id="form-contato" class="reveal" novalidate>
+      <div class="duas">
+        <div class="campo"><label for="nome">Nome</label><input id="nome" name="nome" required autocomplete="name"></div>
+        <div class="campo"><label for="email">E-mail</label><input id="email" type="email" name="email" required autocomplete="email"></div>
+      </div>
+      <div class="campo"><label for="assunto">Assunto</label><input id="assunto" name="assunto" required></div>
+      <div class="campo"><label for="mensagem">Mensagem</label><textarea id="mensagem" name="mensagem" required></textarea></div>
+      <button class="btn" type="submit">Enviar mensagem</button>
+      <p id="retorno" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ==================== RODAPÉ ==================== -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div><a href="#inicio" class="logo">Prime<b>Invest</b></a><p style="margin-top:10px;max-width:280px">Conhecimento para investir melhor.</p><p class="lema">Informação • Estratégia • Patrimônio</p></div>
+      <div><h4>Navegação</h4><ul><li><a href="#inicio">Início</a></li><li><a href="#investimentos">Investimentos</a></li><li><a href="#mercado">Mercado</a></li><li><a href="#sobre">Sobre</a></li><li><a href="#contato">Contato</a></li></ul></div>
+      <div><h4>Conteúdos</h4><ul><li><a href="#comparador">Comparador</a></li><li><a href="#educacao">Educação financeira</a></li><li><a href="#indicadores">Indicadores</a></li></ul></div>
+      <div><h4>Institucional</h4><ul><li>Prime Invest (fictício)</li><li><a data-rede="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a></li><li><a data-rede="instagram" href="#" target="_blank" rel="noopener">Instagram</a></li><li><a data-rede="youtube" href="#" target="_blank" rel="noopener">YouTube</a></li></ul></div>
+    </div>
+    <p class="aviso">As informações apresentadas neste site possuem caráter exclusivamente educacional e informativo. Nenhum conteúdo deve ser interpretado como recomendação individual de investimento, oferta de ativos ou garantia de rentabilidade. Todo investimento envolve riscos, e decisões financeiras devem considerar os objetivos, o perfil e as condições individuais de cada investidor.</p>
+    <p class="copy">© <span id="ano">2026</span> Deyver Matheus. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script>
+/* ==========================================================
+   CONFIGURAÇÃO: contatos, redes e endpoint do formulário
+   ========================================================== */
+const CONFIG = {
+  email: "contato@primeinvest.exemplo", // fictício
+  redes: { linkedin:"https://linkedin.com/", instagram:"https://instagram.com/", youtube:"https://youtube.com/" },
+  formAction: "" // opcional: URL de serviço de formulários (ex.: Formspree). Vazio = apenas demonstração
+};
+
+/* ==========================================================
+   DADOS EDITÁVEIS (todos demonstrativos)
+   ========================================================== */
+// Indicadores: valores FICTÍCIOS
+const INDICADORES = [
+  {nome:"Ibovespa", valor:"000.000 pts", var:"+0,8%", sobe:true,  linha:"0,30 15,24 30,26 45,16 60,20 75,10 90,6"},
+  {nome:"Dólar",    valor:"R$ 0,00",     var:"−0,4%", sobe:false, linha:"0,8 15,14 30,10 45,18 60,16 75,24 90,28"},
+  {nome:"Euro",     valor:"R$ 0,00",     var:"+0,2%", sobe:true,  linha:"0,26 15,22 30,24 45,18 60,18 75,12 90,10"},
+  {nome:"Selic",    valor:"0,00% a.a.",  var:"0,00 p.p.", sobe:true, linha:"0,16 30,16 45,10 60,10 90,10"},
+  {nome:"CDI",      valor:"0,00% a.a.",  var:"+0,0%", sobe:true,  linha:"0,22 20,20 40,16 60,14 90,8"},
+  {nome:"IPCA",     valor:"0,00% 12m",   var:"−0,1 p.p.", sobe:false, linha:"0,6 20,10 40,12 60,20 90,24"}
+];
+// Modalidades de investimento (botão "Saiba mais")
+const TOPICOS = {
+  rendafixa:{t:"Renda fixa",i:[["CDB","Título emitido por bancos para captar recursos; a cobertura do FGC tem limites."],["Tesouro Direto","Títulos públicos federais negociados por meio de plataformas habilitadas."],["LCI e LCA","Letras de crédito ligadas ao setor imobiliário e ao agronegócio."],["Debêntures","Títulos de dívida emitidos por empresas, com risco de crédito do emissor."]]},
+  acoes:{t:"Ações",i:[["Conceito","Fração do capital social de uma empresa."],["Mercado à vista","Compra e venda de ações em bolsa com liquidação em curto prazo."],["Dividendos","Parte do lucro que algumas empresas distribuem aos acionistas."],["Valorização e riscos","Preços oscilam e há possibilidade de perdas, inclusive do capital investido."]]},
+  fiis:{t:"Fundos imobiliários (FIIs)",i:[["Fundos de tijolo","Investem em imóveis físicos, como lajes e galpões."],["Fundos de papel","Investem em títulos do setor imobiliário, como CRIs."],["Rendimentos","Distribuições periódicas que podem variar de mês a mês."],["Riscos","Vacância, inadimplência, oscilação das cotas e mudanças nos juros."]]},
+  etfs:{t:"ETFs",i:[["Fundos de índice","Replicam o desempenho de um índice de referência."],["Diversificação","Uma única cota dá exposição a vários ativos."],["Índices de referência","Ex.: índices de ações, renda fixa ou setores."],["Atenção","Taxas e oscilações do índice afetam o resultado."]]},
+  cripto:{t:"Criptomoedas",i:[["Bitcoin","A primeira e mais conhecida criptomoeda."],["Ethereum","Rede que permite contratos inteligentes e aplicações."],["Blockchain","Registro digital distribuído e difícil de alterar."],["Volatilidade e riscos","Oscilações bruscas, riscos de segurança e regulação em evolução."]]},
+  exterior:{t:"Investimentos no exterior",i:[["Ações internacionais","Participação em empresas listadas fora do Brasil."],["ETFs internacionais","Cestas diversificadas de ativos globais."],["Diversificação geográfica","Reduz a dependência de um único país."],["Exposição cambial","O resultado também depende da variação da moeda."]]}
+};
+// Mercado: conteúdo demonstrativo
+const MERCADO = [
+  ["Notícias econômicas","KQTA7 R$ 42,85 +3,42%" ,"MXRP2 R$ 18,90 -1,25%"],
+  ["Cenário nacional","Resumo editorial sobre atividade, emprego e contas públicas. Conteúdo ilustrativo."],
+  ["Cenário internacional","Visão geral sobre economias globais e impactos nos mercados. Conteúdo ilustrativo."],
+  ["Política monetária","Como bancos centrais usam os juros para controlar a inflação."],
+  ["Inflação","O que mede a inflação e como índices de preços são calculados."],
+  ["Taxas de juros","Relação entre juros, crédito, consumo e investimentos."],
+  ["Indicadores econômicos","PIB, desemprego, produção industrial e outros termômetros da economia."],
+  ["Commodities","Matérias-primas negociadas globalmente e sua influência sobre preços e câmbio."],
+  ["Mercado de câmbio","Fatores que influenciam a cotação entre moedas."]
+];
+
+/* ==========================================================
+   FUNÇÕES
+   ========================================================== */
+// Indicadores
+document.getElementById("indicadores-grid").innerHTML = INDICADORES.map(i => {
+  const cor = i.sobe ? "#159957" : "#c0392b";
+  return `<div class="ind reveal"><div class="ind-top"><span>${i.nome}</span><span class="tag-demo">demo</span></div>
+  <div class="ind-valor">${i.valor}</div><div class="var ${i.sobe?"up":"down"}">${i.sobe?"▲":"▼"} ${i.var}</div>
+  <svg viewBox="0 0 90 32" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="${cor}" stroke-width="2" stroke-linejoin="round" points="${i.linha}"/></svg></div>`;
+}).join("");
+
+// Saiba mais (investimentos)
+const detalhe = document.getElementById("detalhe");
+document.querySelectorAll("[data-topico]").forEach(b => b.addEventListener("click", () => {
+  const d = TOPICOS[b.dataset.topico];
+  detalhe.innerHTML = `<h3>${d.t}</h3><p>Conceitos gerais, de caráter educacional.</p><ul>${d.i.map(x => `<li><strong>${x[0]}</strong>${x[1]}</li>`).join("")}</ul>`;
+  detalhe.classList.add("aberto");
+  detalhe.scrollIntoView({behavior:"smooth", block:"center"});
+}));
+
+// Artigos: filtro por categoria (os cards estão escritos no HTML)
+const fa = document.getElementById("filtros-artigos");
+fa.addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  fa.querySelectorAll(".chip").forEach(x => x.classList.remove("ativo")); b.classList.add("ativo");
+  document.querySelectorAll(".artigo").forEach(a => a.classList.toggle("oculto", b.dataset.c !== "todas" && a.dataset.c !== b.dataset.c));
+});
+
+// Mercado
+const fm = document.getElementById("filtros-mercado"), pm = document.getElementById("painel-mercado");
+fm.innerHTML = MERCADO.map((m,i) => `<button class="chip${i?"":" ativo"}" data-i="${i}">${m[0]}</button>`).join("");
+// Cotações fictícias exibidas no painel "Notícias econômicas"  [código, preço, variação em %]
+const COTACOES = [
+  ["KQTA4", 42.85,  3.42], ["MXRP8", 18.90, -1.25], ["ZLVC4", 76.32,  2.18], ["BTRN9", 31.47, -0.86],
+  ["QWFD11", 105.60, 4.71], ["HJPK5", 12.38, -2.34], ["NVXC8", 58.74,  1.09], ["PLGM11", 89.15, -0.43],
+  ["CRZX3", 24.91,  0.67], ["WFKB4", 63.20, -3.12], ["TDQH7", 37.55,  1.86], ["YGVM3", 14.72, -0.95]
+];
+const precoBR = n => "R$ " + n.toLocaleString("pt-BR", {minimumFractionDigits:2, maximumFractionDigits:2});
+const varBR = v => (v > 0 ? "+" : v < 0 ? "-" : "") + Math.abs(v).toFixed(2).replace(".", ",") + "%";
+function tabelaCotacoes(){
+  const linhas = COTACOES.map(c =>
+    `<tr><td>${c[0]}</td><td>${precoBR(c[1])}</td><td class="${c[2] >= 0 ? "positivo" : "negativo"}">${varBR(c[2])}</td></tr>`).join("");
+  const alta = COTACOES.filter(c => c[2] > 0).length, baixa = COTACOES.filter(c => c[2] < 0).length;
+  return `<p class="mk-nota">COTAÇÕES SIMULADAS </p>
+    <table class="mk-tabela"><thead><tr><th>ATIVO</th><th>ÚLTIMO PREÇO</th><th>VARIAÇÃO</th></tr></thead><tbody>${linhas}</tbody></table>
+    <div class="mk-resumo"><span>Em alta <b class="positivo">${alta}</b></span><span>Em baixa <b class="negativo">${baixa}</b></span><span>Total <b>${COTACOES.length}</b></span></div>
+    <p class="mk-aviso">Dados inteiramente fictícios. Não representam ativos reais.</p>`;
+}
+const mostra = i => {
+  // No item "Notícias econômicas" aparece a tabela de cotações; nos demais, o texto normal
+  const corpo = MERCADO[i][0] === "Notícias econômicas" ? tabelaCotacoes() : `<p>${MERCADO[i][1]}</p>`;
+  pm.innerHTML = `<span class="tag-demo">conteúdo demonstrativo</span><h3>${MERCADO[i][0]}</h3>${corpo}`;
+};
+mostra(0);
+fm.addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  fm.querySelectorAll(".chip").forEach(x => x.classList.remove("ativo")); b.classList.add("ativo"); mostra(b.dataset.i);
+});
+
+// Contato e redes
+document.getElementById("cfg-email").textContent = CONFIG.email;
+document.querySelectorAll("[data-rede]").forEach(a => a.href = CONFIG.redes[a.dataset.rede] || "#");
+document.getElementById("form-contato").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.target, ret = document.getElementById("retorno");
+  if (!f.checkValidity()) { ret.style.color = "#b13a2c"; ret.textContent = "Preencha todos os campos com um e-mail válido."; return; }
+  ret.style.color = "";
+  if (CONFIG.formAction) {
+    try { await fetch(CONFIG.formAction, {method:"POST", body:new FormData(f), headers:{Accept:"application/json"}}); }
+    catch { ret.style.color = "#b13a2c"; ret.textContent = "Não foi possível enviar agora. Tente novamente."; return; }
+  }
+  ret.textContent = "Mensagem recebida! (demonstração) Responderemos em breve.";
+  f.reset();
+});
+
+// Imagem ausente: mantém o espaço reservado (delegado, cobre imagens criadas pelo script)
+document.addEventListener("error", e => { if (e.target.tagName === "IMG") e.target.classList.add("sem-imagem"); }, true);
+document.querySelectorAll(".img-slot img").forEach(i => { if (i.complete && !i.naturalWidth) i.classList.add("sem-imagem"); });
+
+// Menu mobile
+const toggle = document.querySelector(".menu-toggle"), menu = document.querySelector(".menu");
+toggle.addEventListener("click", () => toggle.setAttribute("aria-expanded", menu.classList.toggle("aberto")));
+menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => menu.classList.remove("aberto")));
+
+// Animações de entrada
+const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visivel"); obs.unobserve(e.target); } }), {threshold:.1});
+document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+document.getElementById("ano").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
